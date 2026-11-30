@@ -107,7 +107,7 @@ config = IpGeolocationClientConfig(api_key="YOUR_API_KEY")
 ## Notes
 
 - **Typed methods require JSON.** For XML output, use the `_raw` methods with `output=ResponseFormat.XML`.
-- **Optional modules need `include`.** Fields like `security`, `abuse`, `user_agent`, `hostname`, `geo_accuracy`, and `dma_code` only appear in the response when you pass the matching `include` value. Without it, those fields will be `None`.
+- **Request optional modules with the `include` parameter.** Fields like `security`, `abuse`, `user_agent`, `hostname`, `geo_accuracy`, and `dma_code` only appear in the response when you pass the matching `include` value. Without it, those fields will be `None`.
 - **`fields` and `excludes` only filter the response.** They do not enable optional modules or unlock paid data.
 - **Domain lookup is paid only.** Passing a domain as `ip="google.com"` works on paid plans. Free plans get a 401.
 - **The SDK does not retry.** Timeouts, server errors, and rate limits raise exceptions directly. Implement your own retry logic if you need it.
